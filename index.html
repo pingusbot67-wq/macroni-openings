@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Macroni: five calm openings</title>
+<meta name="claude:search" content="Five short, calm opening films for the Macroni cooking app, all drawn by code with no photos. A sunrise that turns out to be a fried egg, a city at 1 am where windows light up, butter melting into the name, steam that forms the name, and a noodle stand lighting up on a rainy street. Pick one from the list and it plays in a phone frame.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0b0a09;color:#f3ece0;font:500 16px/1.4 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid #f3ece0;outline-offset:4px}
+.stage{height:100dvh;display:grid;grid-template-columns:minmax(0,300px) auto;justify-content:center;align-items:center;gap:clamp(32px,9vw,150px)}
+.side p{color:#a39b8d;margin-bottom:28px;max-width:30ch}
+.side button{display:block;width:100%;padding:11px 0;color:#8d8578;transition:color .3s}
+.side b{display:block;font:800 25px/1.1 Archivo;font-stretch:112%;letter-spacing:-.035em}
+.side span{display:none;margin-top:4px;font-size:15px;color:#a39b8d}
+.side button:hover,.side [aria-pressed=true]{color:#f3ece0}.side [aria-pressed=true] span{display:block}
+.side #again{margin-top:20px;width:auto;border:1px solid #4a443b;border-radius:99px;padding:12px 22px;color:#f3ece0;font-weight:700}
+.fit{width:calc(390px*var(--k));height:calc(844px*var(--k))}
+#film{position:relative;width:390px;height:844px;transform:scale(var(--k));transform-origin:0 0;border-radius:44px;overflow:hidden;background:#000;isolation:isolate;cursor:pointer}
+#film canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#words,#name{position:absolute;inset:0;pointer-events:none}
+.wd{position:absolute;left:24px;right:24px;text-align:center;font-weight:600;font-size:25px;letter-spacing:-.015em;opacity:0;translate:0 -50%}
+.nm{position:absolute;left:0;right:0;text-align:center;font-family:Archivo,"Arial Black",sans-serif;font-weight:900;font-stretch:125%;letter-spacing:-.055em;line-height:.84;white-space:nowrap}
+.nm i{font-style:normal;display:inline-block}
+#grain{position:absolute;inset:-140px;pointer-events:none;mix-blend-mode:overlay;opacity:var(--g,.35)}
+@media(max-width:760px){.stage{display:block}.fit,#film{width:100vw;height:100dvh;transform:none;border-radius:0}
+.side{position:fixed;z-index:9;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom))}.side p,.side span,.side #again{display:none!important}
+.side nav{display:flex;justify-content:center;gap:4px}.side nav button{width:48px;height:48px;padding:0;text-align:center;font-weight:700;opacity:.55;color:#fff}.side nav b{font-size:0}.side nav b::after{content:attr(data-n);font:700 17px Figtree;letter-spacing:0}.side nav [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}}
+</style></head><body>
+<div class="stage">
+  <aside class="side"><p>Five calm openings for Macroni. All drawn by code, no photos.</p><nav id="nav"></nav><button id="again">Play again</button></aside>
+  <div class="fit"><main id="film" aria-label="Opening film. Tap to play again."><div id="cv"></div><div id="name"></div><div id="words"></div><canvas id="grain" width="670" height="1124" aria-hidden="true"></canvas></main></div>
+</div>
+<script src="films.js"></script>
+</body></html>
